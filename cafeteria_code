@@ -1,0 +1,44 @@
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class CafeteriaOrderingSystem {
+    static Queue<String> orderQueue = new LinkedList<>();
+    static ArrayList<String> orderHistory = new ArrayList<>();
+    static Scanner input = new Scanner(System.in);
+
+    static String[] menu = {
+        "pizza",
+        "burger",
+        "sandwich",
+        "salad",
+        "fries",
+        "water"
+    };
+    static double[] prices = {
+        3.50,4.50,3.50,4.00,2.00,1.50
+    };
+
+    public static void main(String[] args) {
+        int choice;
+        System.out.println("------------------------------------")
+        System.out.println("Cafeteria Ordering system")
+        System.out.println("------------------------------------")
+
+        do {
+            System.out.println(" ");
+            System.out.println("1. view the menu");
+            System.out.println("2. place an order");
+            System.out.println("3. process the next order");
+            System.out.println("4. view pending orders");
+            System.out.println("5. view order history");
+            System.out.println("6. exit!");
+            System.out.println(" ");
+            System.out.println("what's your choice?: ");
+            choice = input.nextInt();
+            input.nextLine();
+        }
+
+    }
+}
