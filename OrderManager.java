@@ -36,4 +36,14 @@ public class OrderManager implements OrderProcessor {
 
         return orderQueue.remove();
     }
+  
+    public Queue<Order> getPendingOrders() {
+        return new LinkedList<>(orderQueue);
+    }
+
+   
+    public ArrayList<Order> getOrderHistory() {
+        return new ArrayList<>(orderHistory);
+    }
+}
 
