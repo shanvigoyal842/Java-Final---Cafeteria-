@@ -2,12 +2,18 @@ import java.util.Scanner;
 import java.util.Queue;
 import java.util.ArrayList;
 
+/**
+ * This class creates the Cafeteria Ordering System
+ * contains methods such as displayMenu(), placeOrder(),
+ * processOrder(), displayPendingOrders(), and displayOrderHistory()
+ */
 
 public class CafeteriaOrderingSystem {
 
     private static Scanner input = new Scanner(System.in);
     private static OrderManager manager = new OrderManager();
 
+    //create menu items
     private static MenuItem[] menu = {
             new MenuItem("Pizza Slice", 4.50),
             new MenuItem("Burger", 5.00),
@@ -34,7 +40,7 @@ public class CafeteriaOrderingSystem {
             System.out.println("6. Exit");
 
             choice = readInt("\nEnter your choice: ");
-
+            //switch statement for which choice you want
             switch (choice) {
 
                 case 1:
@@ -70,7 +76,9 @@ public class CafeteriaOrderingSystem {
         input.close();
     }
 
-    
+    /**
+     * This method displays all menu items
+     */
     public static void displayMenu() {
 
         System.out.println("\n---------- MENU ----------");
@@ -81,7 +89,13 @@ public class CafeteriaOrderingSystem {
         }
     }
 
-    
+    /**
+     * This method allows the user to place an order
+     * The user enters the item they want, the amount they want, and
+     * a name for the order
+     * Gives a confirmation message that the order was place
+     * Gives a message if the data entered is invalid
+     */
     public static void placeOrder() {
 
         displayMenu();
@@ -120,7 +134,10 @@ public class CafeteriaOrderingSystem {
         System.out.println(order);
     }
 
-    
+    /**
+     * This method processes the order and makes it complete
+     * Displays a message if there are no orders pending
+     */
     public static void processOrder() {
 
         Order completedOrder = manager.processOrder();
@@ -134,7 +151,10 @@ public class CafeteriaOrderingSystem {
         }
     }
 
-    
+    /**
+     * Displays orders that are still pending and have not been completed
+     * Displays a message if no orders are pending
+     */
     public static void displayPendingOrders() {
 
         Queue<Order> pending = manager.getPendingOrders();
@@ -154,7 +174,11 @@ public class CafeteriaOrderingSystem {
         }
     }
 
-    
+    /**
+     * Displays the order history
+     * This includes all orders that have been made
+     * Displays a message if no orders have been made
+     */
     public static void displayOrderHistory() {
 
         ArrayList<Order> history = manager.getOrderHistory();
@@ -171,7 +195,11 @@ public class CafeteriaOrderingSystem {
         }
     }
 
-    
+    /**
+     * Helper method
+     * @param message this is the input on what the user wants to do
+     * @return the number that they selected so the corresponding action can be made
+     */
     private static int readInt(String message) {
 
         while (true) {
